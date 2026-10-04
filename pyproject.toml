@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-searlo"
+version = "0.1.0"
+description = "LangChain integration for Searlo: live search results as clean JSON."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Searlo", email = "hello@searlo.tech" }]
+requires-python = ">=3.10,<4.0"
+dependencies = [
+    "langchain-core>=0.3.60,<2.0.0",
+    "httpx>=0.25.0,<1.0.0",
+]
+keywords = ["langchain", "searlo", "search", "web search", "news", "maps", "shopping", "tools", "agents", "rag"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://searlo.tech"
+Documentation = "https://searlo.tech/docs"
+"Release Notes" = "https://github.com/eCodeVoyager/langchain-searlo/releases"
+Source = "https://github.com/eCodeVoyager/langchain-searlo"
+Issues = "https://github.com/eCodeVoyager/langchain-searlo/issues"
+
+[dependency-groups]
+test = [
+    "pytest>=8.0.0,<9.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-socket>=0.7.0",
+    "respx>=0.21.0",
+    "langchain-tests>=0.3.20",
+]
+test_integration = []
+lint = ["ruff>=0.9.0"]
+typing = ["mypy>=1.10.0"]
+dev = []
+
+[tool.hatch.build.targets.sdist]
+include = ["langchain_searlo", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_searlo"]
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "T201", "UP", "B", "D"]
+ignore = ["D100", "D104", "D105", "D107"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.mypy]
+disallow_untyped_defs = true
+strict_optional = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --strict-config --durations=5"
+markers = [
+    "compile: mark placeholder test used to compile integration tests without running them",
+]
+asyncio_mode = "auto"
