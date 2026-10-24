@@ -33,9 +33,9 @@ classifiers = [
 [project.urls]
 Homepage = "https://searlo.tech"
 Documentation = "https://searlo.tech/docs"
-"Release Notes" = "https://github.com/eCodeVoyager/langchain-searlo/releases"
-Source = "https://github.com/eCodeVoyager/langchain-searlo"
-Issues = "https://github.com/eCodeVoyager/langchain-searlo/issues"
+"Release Notes" = "https://github.com/searlo/langchain-searlo/releases"
+Source = "https://github.com/searlo/langchain-searlo"
+Issues = "https://github.com/searlo/langchain-searlo/issues"
 
 [dependency-groups]
 test = [

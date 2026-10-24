@@ -10,7 +10,7 @@ Live search results as clean JSON, as a LangChain tool.
 pip install -U langchain-searlo
 ```
 
-Get an API key at [searlo.tech](https://searlo.tech). A new account comes with 3,000 free credits and no card is needed. Then set it:
+Get an API key at [dashboard.searlo.tech](https://dashboard.searlo.tech/auth). New accounts get free credits and no card is needed. Then set it:
 
 ```bash
 export SEARLO_API_KEY="sk_..."
@@ -69,15 +69,15 @@ print(result["messages"][-1].content)
 
 Pick one with `search_type`. The default tool name changes with it, so several tools can sit in one agent.
 
-| `search_type` | Default tool name | Returns per result | Results per call | Credits |
-|---|---|---|---|---|
-| `web` (default) | `searlo_search` | position, title, link, snippet, date | up to 10 | 1 |
-| `news` | `searlo_news_search` | title, link, snippet, publisher, date | up to 10 | 1 |
-| `images` | `searlo_image_search` | title, image URL, source page, width, height | up to 10 | 1 |
-| `maps` | `searlo_maps_search` | name, address, rating, review count, category, phone, website, opening state, coordinates | up to 20 | 1 |
-| `shopping` | `searlo_shopping_search` | title, price, merchant, rating, rating count, link | up to 55 | 1 |
+| `search_type` | Default tool name | Returns per result | Results per call |
+|---|---|---|---|
+| `web` (default) | `searlo_search` | position, title, link, snippet, date | up to 10 |
+| `news` | `searlo_news_search` | title, link, snippet, publisher, date | up to 10 |
+| `images` | `searlo_image_search` | title, image URL, source page, width, height | up to 10 |
+| `maps` | `searlo_maps_search` | name, address, rating, review count, category, phone, website, opening state, coordinates | up to 20 |
+| `shopping` | `searlo_shopping_search` | title, price, merchant, rating, rating count, link | up to 55 |
 
-Other options: `k` (number of results), `gl` (country code, for example `de`), `hl` (language code), `timeout` (seconds, default 60).
+Other options: `k` (number of results), `gl` (two-letter country code, for example `de`), `hl` (language code), `timeout` (seconds, default 60). Location is by country only; for maps, put the city in the query (`"coffee shops in Austin"`).
 
 ### Async
 
@@ -112,9 +112,10 @@ Errors raise `langchain_searlo.SearloAPIError`, with `status_code`, `code` and `
 
 ## Prices and speed
 
-- One credit per search, for every search type above.
-- Credits cost from $0.80 per 1,000 (5,000 credits for $3.99) down to $0.20 per 1,000 on the largest pack. Current prices: [searlo.tech/pricing](https://searlo.tech/pricing).
+- Each search is one API call, billed in Searlo credits. Credits per call for each search type, and pack prices: [searlo.tech/pricing](https://searlo.tech/pricing). Failed calls are refunded.
 - Web search answers in about 1 second at the median (p90 about 2.5 seconds, measured September 2026).
+
+API reference: [searlo.tech/docs](https://searlo.tech/docs). The Searlo API also serves full results pages (ads, People Also Ask, AI overviews) and AI answers from ChatGPT, Gemini and others; this package covers the five search types above.
 
 ## Development
 
@@ -125,6 +126,14 @@ make lint
 make integration_tests   # live API, needs SEARLO_API_KEY, uses credits
 ```
 
+Without uv (pip 25.1 or later):
+
+```bash
+python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -e . --group test --group lint --group typing
+pytest --disable-socket --allow-unix-socket tests/unit_tests/   # Windows: --allow-hosts=127.0.0.1,::1
+```
+
 ## License
 
-MIT
+MIT. Searlo is independent and not affiliated with Google.

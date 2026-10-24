@@ -57,8 +57,8 @@ class SearloSearchAPIWrapper(BaseModel):
 
     Setup:
         Install ``langchain-searlo`` and set the ``SEARLO_API_KEY`` environment
-        variable, or pass ``api_key``. A new account at https://searlo.tech comes
-        with 3,000 free credits.
+        variable, or pass ``api_key``. Get a key at
+        https://dashboard.searlo.tech/auth (new accounts get free credits).
 
         .. code-block:: bash
 
@@ -98,7 +98,8 @@ class SearloSearchAPIWrapper(BaseModel):
     (10 for web, news and images, 20 for maps, 55 for shopping)."""
 
     gl: str | None = None
-    """Two-letter country code for the results, for example ``us`` or ``de``."""
+    """Two-letter country code for the results, for example ``us`` or ``de``.
+    Country only: for maps, put the city in the query."""
 
     hl: str | None = None
     """Language code for the results, for example ``en`` or ``de``."""
@@ -113,7 +114,8 @@ class SearloSearchAPIWrapper(BaseModel):
         if self.searlo_api_key is None or not self.searlo_api_key.get_secret_value():
             raise ValueError(
                 "No Searlo API key found. Pass api_key=... or set the "
-                "SEARLO_API_KEY environment variable. Get a key at https://searlo.tech"
+                "SEARLO_API_KEY environment variable. Get a key at "
+                "https://dashboard.searlo.tech/auth"
             )
         return self
 
